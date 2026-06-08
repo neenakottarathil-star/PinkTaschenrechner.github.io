@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <title>Y2K Taschenrechner</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle, #ffd6ff, #c8b6ff, #b8e0ff);
+      font-family: "Comic Sans MS", cursive;
+    }
+
+    .calculator {
+      width: 320px;
+      padding: 25px;
+      border-radius: 30px;
+      background: linear-gradient(145deg, #ffb3ec, #c77dff, #8ecae6);
+      box-shadow: 0 0 20px #fff, 0 0 40px #ff70d9, 0 0 70px #9d4edd;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .calculator::before {
+      content: "✦ ✧ ✦ ✧ ✦";
+      position: absolute;
+      top: 10px;
+      left: -100%;
+      font-size: 28px;
+      color: white;
+      animation: glitter 3s infinite linear;
+    }
+
+    @keyframes glitter {
+      from { left: -100%; }
+      to { left: 120%; }
+    }
+
+    #display {
+      width: 100%;
+      height: 70px;
+      margin-bottom: 20px;
+      border: none;
+      border-radius: 20px;
+      background: #fff0fb;
+      color: #7b2cbf;
+      font-size: 32px;
+      text-align: right;
+      padding: 10px;
+      box-sizing: border-box;
+      box-shadow: inset 0 0 15px #d291ff;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    button {
+      height: 60px;
+      border: none;
+      border-radius: 50%;
+      font-size: 24px;
+      font-weight: bold;
+      cursor: pointer;
+      color: white;
+      box-shadow: 0 0 10px white, 0 0 18px #ff70d9;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.12) rotate(-3deg);
+      box-shadow: 0 0 15px white, 0 0 30px #ff00c8;
+    }
+
+    .num0 { background: #ff66c4; }
+    .num1 { background: #ff85d8; }
+    .num2 { background: #c77dff; }
+    .num3 { background: #9d4edd; }
+    .num4 { background: #7b2cbf; }
+    .num5 { background: #80bfff; }
+    .num6 { background: #5ecbff; }
+    .num7 { background: #b388ff; }
+    .num8 { background: #ff9ff3; }
+    .num9 { background: #a0c4ff; }
+
+    .operator {
+      background: linear-gradient(145deg, #7209b7, #ff70d9);
+    }
+
+    .clear {
+      background: #ff006e;
+    }
+
+    .equals {
+      background: linear-gradient(145deg, #4cc9f0, #f72585);
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="calculator">
+    <input type="text" id="display" disabled />
+
+    <div class="buttons">
+      <button class="clear" onclick="clearDisplay()">C</button>
+      <button class="operator" onclick="addToDisplay('/')">÷</button>
+      <button class="operator" onclick="addToDisplay('*')">×</button>
+      <button class="operator" onclick="addToDisplay('-')">−</button>
+
+      <button class="num7" onclick="addToDisplay('7')">7</button>
+      <button class="num8" onclick="addToDisplay('8')">8</button>
+      <button class="num9" onclick="addToDisplay('9')">9</button>
+      <button class="operator" onclick="addToDisplay('+')">+</button>
+
+      <button class="num4" onclick="addToDisplay('4')">4</button>
+      <button class="num5" onclick="addToDisplay('5')">5</button>
+      <button class="num6" onclick="addToDisplay('6')">6</button>
+      <button class="equals" onclick="calculate()">=</button>
+
+      <button class="num1" onclick="addToDisplay('1')">1</button>
+      <button class="num2" onclick="addToDisplay('2')">2</button>
+      <button class="num3" onclick="addToDisplay('3')">3</button>
+      <button class="num0" onclick="addToDisplay('0')">0</button>
+    </div>
+  </div>
+
+  <script>
+    const display = document.getElementById("display");
+
+    function addToDisplay(value) {
+      display.value += value;
+    }
+
+    function clearDisplay() {
+      display.value = "";
+    }
+
+    function calculate() {
+      try {
+        display.value = eval(display.value);
+      } catch {
+        display.value = "Error";
+      }
+    }
+  </script>
+
+</body>
+</html>
